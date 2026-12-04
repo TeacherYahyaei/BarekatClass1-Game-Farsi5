@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی آموزشی ۱۵ ترکیب فارسی | دبستان پسرانه برکت</title>
+    <!-- فونت استاندارد، کودکانه و بسیار خوانای وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تیلویند برای طراحی واکنش‌گرا در تخته هوشمند، تبلت و موبایل -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #dbeafe 0%, #e0f2fe 45%, #fef3c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* فاصله خط استاندارد برای نمایش واضح حرکت فتحه (ـَ) روی نشانه‌ها */
+        .fa-syllable {
+            line-height: 1.85;
+            font-feature-settings: "kern" 1, "liga" 1;
+        }
+
+        /* دکمه‌های سه‌بعدی شاد و کودکانه */
+        .btn-3d {
+            transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16), 0 8px 15px rgba(0, 0, 0, 0.08);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* حباب‌های شناور مرحله دوم */
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+        .magic-bubble {
+            background: radial-gradient(circle at 30% 28%, #ffffff 0%, #e0f2fe 55%, #7dd3fc 100%);
+            border: 4px solid #0284c7;
+            box-shadow: inset -8px -8px 18px rgba(2, 132, 199, 0.25), 0 12px 22px rgba(14, 165, 233, 0.28);
+            animation: floatBubble 3s ease-in-out infinite;
+        }
+        .magic-bubble:nth-child(2) { animation-delay: 0.5s; }
+        .magic-bubble:nth-child(3) { animation-delay: 1s; }
+        .magic-bubble:nth-child(4) { animation-delay: 1.5s; }
+
+        /* انیمیشن ترکیدن حباب */
+        @keyframes bubblePop {
+            0% { transform: scale(1); opacity: 1; }
+            45% { transform: scale(1.28); opacity: 0.95; }
+            100% { transform: scale(0.85); opacity: 1; }
+        }
+        .animate-bubble-pop {
+            animation: bubblePop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* انیمیشن لرزش ملایم برای پاسخ اشتباه */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+
+        /* انیمیشن جهش تشویقی */
+        @keyframes popJump {
+            0% { transform: scale(0.75); }
+            55% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popJump 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* کاغذ رنگی و ستاره‌باران جشن پایان بازی */
+        .confetti {
+            position: fixed;
+            width: 11px;
+            height: 11px;
+            top: -15px;
+            z-index: 60;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            to { transform: translateY(105vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between p-2 sm:p-4 md:p-5 text-slate-800">
+
+    <!-- ================= سربرگ و شناسنامه رسمی مدرسه و آموزگار ================= -->
+    <header class="w-full max-w-6xl mx-auto bg-white/95 backdrop-blur-md rounded-3xl shadow-lg border-b-4 border-sky-500 px-4 py-3 sm:px-6 sm:py-4 mb-4">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
+            <!-- نشان و عنوان بازی -->
+            <div class="flex items-center gap-3 text-center lg:text-right">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white text-2xl sm:text-3xl shadow-md shrink-0">
+                    🚀
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-2xl md:text-3xl font-black text-sky-900 tracking-tight">
+                        بازی آموزشی ۱۵ ترکیب فارسی پایه اول
+                    </h1>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mt-1 text-xs sm:text-sm font-bold">
+                        <span class="bg-sky-100 text-sky-900 px-3 py-0.5 rounded-full border border-sky-300">
+                            🏫 دبستان پسرانه برکت | پایه اول | آموزگار: خانم یحیائی
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پنل امتیاز، مرحله و کنترل صدا -->
+            <div class="flex items-center gap-2 sm:gap-3 bg-slate-50 px-3 py-2 rounded-2xl border-2 border-slate-200">
+                <div class="flex items-center gap-1.5 bg-amber-100 px-3 py-1 rounded-xl border border-amber-300">
+                    <span class="text-lg sm:text-xl">⭐</span>
+                    <span class="text-xs sm:text-sm font-bold text-amber-900">امتیاز:</span>
+                    <span id="score-display" class="text-lg sm:text-xl font-black text-amber-700">۰</span>
+                </div>
+                <div id="hud-stage-badge" class="hidden bg-indigo-100 px-3 py-1 rounded-xl border border-indigo-300 text-xs sm:text-sm font-black text-indigo-800">
+                    مرحله <span id="hud-stage-num">۱</span> از ۳
+                </div>
+                <button onclick="toggleSound()" id="sound-btn" title="قطع و وصل صدا" class="w-10 h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center text-lg shadow transition">
+                    🔊
+                </button>
+                <button onclick="returnToLab()" title="بازگشت به آزمایشگاه ترکیب‌ها" class="w-10 h-10 rounded-xl bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center text-lg shadow transition">
+                    🏠
+                </button>
+            </div>
+        </div>
+
+        <!-- نوار پیشرفت مرحله -->
+        <div id="progress-wrapper" class="hidden mt-3 w-full bg-slate-200 h-3.5 rounded-full overflow-hidden p-0.5">
+            <div id="progress-fill" class="bg-gradient-to-l from-emerald-400 via-sky-500 to-indigo-600 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+    </header>
+
+    <!-- ================= محتوای اصلی بازی ================= -->
+    <main class="w-full max-w-6xl mx-auto flex-grow flex items-center justify-center">
+
+        <!-- ==================== ۱. صفحه خوش‌آمدگویی و آزمایشگاه مرور ۱۵ ترکیب ==================== -->
+        <section id="screen-lab" class="w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-4 border-sky-300 p-4 sm:p-7 text-center">
+            <div class="inline-block bg-amber-100 text-amber-900 font-extrabold px-4 py-1.5 rounded-full text-sm sm:text-base mb-2 border border-amber-300">
+                🌟 سلام پسر باهوش و قهرمان کلاس اول! 🌟
+            </div>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-800 mb-2">
+                آزمایشگاه مرور و بازی با ۱۵ ترکیب فارسی
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto mb-5">
+                روی هر ترکیب بزن تا
+                <span class="font-black text-sky-600">صامت (آبی)</span>
+                و
+                <span class="font-black text-orange-600">مصوت (نارنجی)</span>
+                آن را ببینی و کلمه مثال را بخوانی!
+            </p>
+
+            <!-- جعبه نمایش زنده فرمول ترکیب انتخاب‌شده -->
+            <div id="lab-inspector" class="max-w-2xl mx-auto bg-gradient-to-r from-sky-50 via-indigo-50 to-amber-50 border-3 border-sky-300 rounded-2xl p-3 sm:p-4 mb-5 min-h-[4.6rem] flex items-center justify-center shadow-inner">
+                <span class="text-slate-600 font-bold text-base sm:text-lg">
+                    👆 روی یکی از ۱۵ کارت رنگی پایین کلیک کن تا فرمول و کلمه مثالش را ببینی!
+                </span>
+            </div>
+
+            <!-- شبکه تعاملی ۱۵ ترکیب (۵ ردیف از صامت‌های ب، د، م، س، ت × ۳ مصوت ا، ـَ، و) -->
+            <div class="bg-slate-50/90 rounded-3xl p-3 sm:p-5 border-2 border-slate-200 mb-6">
+                <!-- سرستون‌های راهنمای مصوت‌ها -->
+                <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-3xl mx-auto mb-3 text-xs sm:text-sm font-black">
+                    <div class="bg-orange-100 text-orange-800 py-1.5 rounded-xl border border-orange-300">
+                        با مصوت « ا »
+                    </div>
+                    <div class="bg-orange-100 text-orange-800 py-1.5 rounded-xl border border-orange-300">
+                        با مصوت « ـَ »
+                    </div>
+                    <div class="bg-orange-100 text-orange-800 py-1.5 rounded-xl border border-orange-300">
+                        با مصوت « و »
+                    </div>
+                </div>
+
+                <!-- ۵ ردیف × ۳ ستون = ۱۵ ترکیب -->
+                <div id="lab-grid" class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
+                    <!-- کارت‌های ۱۵ ترکیب به صورت پویا ایجاد می‌شوند -->
+                </div>
+            </div>
+
+            <!-- کادر اختیاری نام دانش‌آموز قهرمان برای ثبت در کارنامه -->
+            <div class="max-w-md mx-auto bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 mb-6">
+                <label for="student-name-input" class="block text-xs sm:text-sm font-black text-sky-900 mb-2">
+                    ✍️ نام دانش‌آموز قهرمان (اختیاری - برای چاپ روی کارنامه):
+                </label>
+                <input id="student-name-input" type="text" maxlength="28" placeholder="مثلاً: امیرعلی، علی، محمد..."
+                       class="w-full text-center font-black text-base sm:text-lg text-slate-800 bg-white border-2 border-sky-300 focus:border-sky-500 focus:outline-none rounded-xl py-2.5 px-4 shadow-inner">
+            </div>
+
+            <!-- دکمه شروع ماجراجویی کامل ۳ مرحله‌ای -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-5">
+                <button onclick="startGame(1, true)" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-600 hover:from-emerald-600 hover:to-sky-700 text-white text-xl sm:text-2xl font-black px-9 py-4 rounded-2xl flex items-center justify-center gap-3">
+                    <span>شروع بازی کامل (۳ مرحله + کارنامه)</span>
+                    <span class="text-2xl">🎮</span>
+                </button>
+            </div>
+
+            <!-- انتخاب مستقیم هر یک از ۳ مرحله -->
+            <div class="pt-4 border-t border-slate-200">
+                <p class="text-xs sm:text-sm font-bold text-slate-500 mb-3">یا یکی از مراحل زیر را جداگانه تمرین کن:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+                    <button onclick="startGame(1, false)" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-3 px-4 rounded-2xl text-sm sm:text-base">
+                        🏭 مرحله ۱: کارخانه ترکیب‌سازی
+                    </button>
+                    <button onclick="startGame(2, false)" class="btn-3d bg-amber-500 hover:bg-amber-600 text-white font-extrabold py-3 px-4 rounded-2xl text-sm sm:text-base">
+                        🫧 مرحله ۲: شکار حباب‌های جادویی
+                    </button>
+                    <button onclick="startGame(3, false)" class="btn-3d bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 px-4 rounded-2xl text-sm sm:text-base">
+                        🚀 مرحله ۳: مأموریت فضای ۱۵ ترکیب
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ۲. صفحه انجام مراحل بازی ==================== -->
+        <section id="screen-play" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-4 border-sky-300 p-4 sm:p-7">
+            <!-- عنوان مرحله و راهنما -->
+            <div class="text-center mb-4">
+                <span id="stage-badge" class="inline-block bg-indigo-100 text-indigo-800 font-extrabold px-4 py-1 rounded-full text-sm sm:text-base mb-2">
+                    مرحله ۱
+                </span>
+                <h2 id="stage-instruction" class="text-xl sm:text-3xl font-black text-slate-800">
+                    دستورالعمل مرحله
+                </h2>
+            </div>
+
+            <!-- بنر بازخورد و تشویق فوری -->
+            <div class="min-h-[3.2rem] mb-4 flex items-center justify-center">
+                <div id="feedback-box" class="hidden px-5 py-2 rounded-2xl font-black text-base sm:text-xl shadow-sm"></div>
+            </div>
+
+            <!-- ==================== مرحله اول: کارخانه ترکیب‌سازی (دوستی حروف) ==================== -->
+            <div id="view-stage-1" class="hidden">
+                <!-- سکوی نمایش ترکیب هدف و قطعات در حال اتصال -->
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-7 bg-gradient-to-b from-sky-50 to-indigo-50 p-5 rounded-3xl border-2 border-sky-200 mb-6">
+                    <!-- ترکیب هدف -->
+                    <div class="text-center">
+                        <span class="block text-xs sm:text-sm font-extrabold text-slate-500 mb-1">این ترکیب را بساز:</span>
+                        <div id="s1-target-card" class="fa-syllable text-5xl sm:text-6xl font-black bg-white px-7 py-3 rounded-3xl border-4 border-amber-400 shadow-md text-slate-800">
+                            تا
+                        </div>
+                    </div>
+
+                    <div class="text-3xl font-black text-sky-400 hidden md:block">⬅️</div>
+
+                    <!-- فرمول صامت + مصوت = ترکیب -->
+                    <div class="flex items-center justify-center gap-2 sm:gap-3 flex-wrap">
+                        <button onclick="clearS1Part('c')" class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl border-4 border-dashed border-sky-400 bg-white flex flex-col items-center justify-center hover:bg-sky-50 transition">
+                            <span class="text-xs font-bold text-sky-600">صامت</span>
+                            <span id="s1-slot-c" class="fa-syllable text-4xl sm:text-5xl font-black text-sky-600">؟</span>
+                        </button>
+
+                        <span class="text-3xl sm:text-4xl font-black text-slate-400">+</span>
+
+                        <button onclick="clearS1Part('v')" class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl border-4 border-dashed border-orange-400 bg-white flex flex-col items-center justify-center hover:bg-orange-50 transition">
+                            <span class="text-xs font-bold text-orange-600">مصوت</span>
+                            <span id="s1-slot-v" class="fa-syllable text-4xl sm:text-5xl font-black text-orange-500">؟</span>
+                        </button>
+
+                        <span class="text-3xl sm:text-4xl font-black text-slate-400">=</span>
+
+                        <div id="s1-built-box" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-4 border-emerald-400 bg-emerald-50 flex flex-col items-center justify-center shadow-inner">
+                            <span class="text-xs font-bold text-emerald-700">ترکیب</span>
+                            <span id="s1-built-text" class="fa-syllable text-4xl sm:text-5xl font-black text-emerald-700">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دکمه‌های انتخاب صامت‌ها (۵ نشانه: بـ، د، مـ، سـ، تـ) و مصوت‌ها (۳ نشانه: ا، ـَ، و) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+                    <!-- بخش صامت‌ها (۷ ستون) -->
+                    <div class="lg:col-span-7 bg-sky-100/80 p-4 rounded-2xl border-2 border-sky-300">
+                        <h3 class="text-center font-black text-sky-900 text-base sm:text-lg mb-3">
+                            ۱. صامت درست را انتخاب کن (آبی):
+                        </h3>
+                        <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                            <button onclick="chooseS1Consonant('بـ')" class="btn-3d bg-white hover:bg-sky-50 border-2 border-sky-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-sky-600">بـ</button>
+                            <button onclick="chooseS1Consonant('د')"  class="btn-3d bg-white hover:bg-sky-50 border-2 border-sky-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-sky-600">د</button>
+                            <button onclick="chooseS1Consonant('مـ')" class="btn-3d bg-white hover:bg-sky-50 border-2 border-sky-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-sky-600">مـ</button>
+                            <button onclick="chooseS1Consonant('سـ')" class="btn-3d bg-white hover:bg-sky-50 border-2 border-sky-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-sky-600">سـ</button>
+                            <button onclick="chooseS1Consonant('تـ')" class="btn-3d bg-white hover:bg-sky-50 border-2 border-sky-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-sky-600">تـ</button>
+                        </div>
+                    </div>
+
+                    <!-- بخش مصوت‌ها (۵ ستون) -->
+                    <div class="lg:col-span-5 bg-orange-100/80 p-4 rounded-2xl border-2 border-orange-300">
+                        <h3 class="text-center font-black text-orange-900 text-base sm:text-lg mb-3">
+                            ۲. مصوت درست را انتخاب کن (نارنجی):
+                        </h3>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                            <button onclick="chooseS1Vowel('ا')"  class="btn-3d bg-white hover:bg-orange-50 border-2 border-orange-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-orange-500">ا</button>
+                            <button onclick="chooseS1Vowel('ـَ')" class="btn-3d bg-white hover:bg-orange-50 border-2 border-orange-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-orange-500">ـَ</button>
+                            <button onclick="chooseS1Vowel('و')"  class="btn-3d bg-white hover:bg-orange-50 border-2 border-orange-400 rounded-2xl py-3.5 sm:py-4 text-3xl sm:text-4xl font-black text-orange-500">و</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== مرحله دوم: شکار حباب‌های جادویی ==================== -->
+            <div id="view-stage-2" class="hidden">
+                <!-- نمایش دوستی صامت و مصوت در بالا -->
+                <div class="bg-amber-50 border-3 border-amber-300 rounded-3xl p-4 sm:p-5 mb-6 text-center max-w-xl mx-auto shadow-sm">
+                    <p class="text-xs sm:text-sm font-extrabold text-amber-800 mb-1">این دو نشانه با هم دوست می‌شوند:</p>
+                    <div id="s2-formula-display" class="text-4xl sm:text-5xl font-black flex items-center justify-center gap-3">
+                        <span class="text-sky-600">تـ</span>
+                        <span class="text-slate-400">+</span>
+                        <span class="text-orange-500">و</span>
+                        <span class="text-slate-400">=</span>
+                        <span class="text-emerald-600">؟</span>
+                    </div>
+                </div>
+
+                <!-- ۴ حباب رنگی بزرگ و شناور -->
+                <div id="s2-bubbles-container" class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto py-3">
+                    <!-- ۴ حباب به صورت پویا ایجاد می‌شوند -->
+                </div>
+            </div>
+
+            <!-- ==================== مرحله سوم: چالش موشک ۱۵ ترکیب (مأموریت فضا) ==================== -->
+            <div id="view-stage-3" class="hidden">
+                <!-- مسیر فضایی موشک از زمین تا ماه -->
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-4 sm:p-5 mb-6 shadow-lg border-2 border-indigo-500/40">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-sky-200 mb-2">
+                        <span>🌍 زمین</span>
+                        <span id="rocket-counter-text">سوال ۱ از ۱۵ — سوخت موشک را پر کن!</span>
+                        <span>🪐 ماه</span>
+                    </div>
+                    <div class="relative w-full h-11 bg-slate-800 rounded-full border border-sky-400/40 flex items-center px-2 overflow-hidden">
+                        <div id="rocket-progress-bar" class="h-3.5 bg-gradient-to-l from-amber-400 via-orange-500 to-rose-500 rounded-full transition-all duration-500" style="width: 5%;"></div>
+                        <span id="rocket-emoji" class="text-2xl sm:text-3xl transition-all duration-500 -mr-3" style="transform: rotate(-90deg);">🚀</span>
+                    </div>
+                </div>
+
+                <!-- کارت سوال (فرمول ترکیب یا کلمه تصویری/ایموجی) -->
+                <div class="text-center mb-6">
+                    <div id="s3-prompt-card" class="inline-flex flex-col sm:flex-row items-center justify-center gap-3 bg-indigo-50 border-4 border-indigo-300 px-7 py-4 rounded-3xl shadow-sm">
+                        <!-- محتوای سوال توسط JS پر می‌شود -->
+                    </div>
+                </div>
+
+                <!-- ۴ گزینه بزرگ لمسی -->
+                <div id="s3-options-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                    <!-- گزینه‌های مرحله سوم -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ۳. صفحه پایان بازی و «کارنامه قهرمان ترکیب‌ها» ==================== -->
+        <section id="screen-victory" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-amber-400 p-6 sm:p-10 text-center">
+            <div class="text-6xl sm:text-7xl mb-2 animate-bounce">🏆</div>
+            <h2 class="text-2xl sm:text-4xl font-black text-sky-800 mb-2">
+                هزار آفرین <span id="report-student-name" class="text-emerald-600">قهرمان کلاس اول</span>!
+            </h2>
+            <p class="text-slate-600 text-base sm:text-xl font-bold mb-6">
+                تو تمام ۱۵ ترکیب فارسی را با موفقیت یاد گرفتی و قهرمان ترکیب‌ها شدی!
+            </p>
+
+            <!-- کارت کارنامه رسمی -->
+            <div class="max-w-xl mx-auto bg-gradient-to-br from-sky-50 via-white to-amber-50 rounded-3xl border-4 border-dashed border-sky-400 p-5 sm:p-6 mb-7 shadow-inner relative">
+                <!-- مهر و عنوان رسمی مدرسه -->
+                <div class="text-sm sm:text-base font-black text-sky-900 border-b-2 border-sky-200 pb-3 mb-4">
+                    🏫 دبستان پسرانه برکت — پایه اول — آموزگار خانم یحیائی
+                </div>
+
+                <!-- نمایش ستاره‌های طلایی از ۳ ستاره -->
+                <div id="report-stars-display" class="text-5xl sm:text-6xl mb-3 tracking-widest">
+                    ⭐⭐⭐
+                </div>
+
+                <!-- امتیاز کل -->
+                <div class="bg-white rounded-2xl py-3 px-4 border-2 border-emerald-200 mb-4 shadow-sm">
+                    <span class="text-slate-500 font-bold text-sm">امتیاز کل در کارنامه:</span>
+                    <div id="report-total-score" class="text-3xl sm:text-4xl font-black text-emerald-600 mt-1">۲۷۰ امتیاز</div>
+                </div>
+
+                <!-- نمایش تمام ۱۵ ترکیب فتح‌شده -->
+                <p class="text-xs font-bold text-slate-500 mb-2">۱۵ ترکیبی که با موفقیت تمرین کردی:</p>
+                <div id="report-syllables-list" class="flex flex-wrap justify-center gap-2">
+                    <!-- کارت‌های ۱۵ ترکیب -->
+                </div>
+            </div>
+
+            <!-- دکمه‌های پایان بازی -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="startGame(1, true)" class="btn-3d w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white text-xl font-black px-8 py-4 rounded-2xl flex items-center justify-center gap-2">
+                    <span>بازی دوباره</span>
+                    <span>🔄</span>
+                </button>
+                <button onclick="returnToLab()" class="btn-3d w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white text-xl font-black px-8 py-4 rounded-2xl flex items-center justify-center gap-2">
+                    <span>مرور دوباره ترکیب‌ها</span>
+                    <span>🔬</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- فوتر -->
+    <footer class="text-center text-xs sm:text-sm font-bold text-slate-600 mt-4 py-2">
+        طراحی‌شده با عشق برای دانش‌آموزان عزیز پایه اول دبستان پسرانه برکت • آموزگار: خانم یحیائی
+    </footer>
+
+    <!-- ================= منطق برنامه، داده‌های ۱۵ ترکیب و موتور صوتی ================= -->
+    <script>
+        /**
+         * داده‌های کامل ۱۵ ترکیب فارسی پایه اول:
+         * ۵ صامت (بـ، د، مـ، سـ، تـ) × ۳ مصوت (ا، ـَ، و)
+         * مرتب‌شده در ۵ ردیف منظم برای نمایش جدولی در آزمایشگاه مرور
+         */
+        const SYLLABLES_15 = [
+            // ردیف ۱: صامت «بـ»
+            { id: 'ba',  text: 'با',  c: 'بـ', v: 'ا',  emoji: '👨', word: 'بابا',   rowTheme: 'bg-sky-50 border-sky-300 hover:bg-sky-100' },
+            { id: 'ba2', text: 'بـَ', c: 'بـ', v: 'ـَ', emoji: '🍦', word: 'بَستَنی', rowTheme: 'bg-sky-50 border-sky-300 hover:bg-sky-100' },
+            { id: 'bu',  text: 'بو',  c: 'بـ', v: 'و',  emoji: '😘', word: 'بوس',    rowTheme: 'bg-sky-50 border-sky-300 hover:bg-sky-100' },
+
+            // ردیف ۲: صامت «د»
+            { id: 'da',  text: 'دا',  c: 'د',  v: 'ا',  emoji: '🎁', word: 'داد',    rowTheme: 'bg-emerald-50 border-emerald-300 hover:bg-emerald-100' },
+            { id: 'da2', text: 'دَ',  c: 'د',  v: 'ـَ', emoji: '✋', word: 'دَست',   rowTheme: 'bg-emerald-50 border-emerald-300 hover:bg-emerald-100' },
+            { id: 'du',  text: 'دو',  c: 'د',  v: 'و',  emoji: '💨', word: 'دود',    rowTheme: 'bg-emerald-50 border-emerald-300 hover:bg-emerald-100' },
+
+            // ردیف ۳: صامت «مـ»
+            { id: 'ma',  text: 'ما',  c: 'مـ', v: 'ا',  emoji: '👩', word: 'مادَر',  rowTheme: 'bg-amber-50 border-amber-300 hover:bg-amber-100' },
+            { id: 'ma2', text: 'مَـ', c: 'مـ', v: 'ـَ', emoji: '👦', word: 'مَن',    rowTheme: 'bg-amber-50 border-amber-300 hover:bg-amber-100' },
+            { id: 'mu',  text: 'مو',  c: 'مـ', v: 'و',  emoji: '🐭', word: 'موش',    rowTheme: 'bg-amber-50 border-amber-300 hover:bg-amber-100' },
+
+            // ردیف ۴: صامت «سـ»
+            { id: 'sa',  text: 'سا',  c: 'سـ', v: 'ا',  emoji: '🎸', word: 'ساز',    rowTheme: 'bg-purple-50 border-purple-300 hover:bg-purple-100' },
+            { id: 'sa2', text: 'سـَ', c: 'سـ', v: 'ـَ', emoji: '🧺', word: 'سَبَد',  rowTheme: 'bg-purple-50 border-purple-300 hover:bg-purple-100' },
+            { id: 'su',  text: 'سو',  c: 'سـ', v: 'و',  emoji: '📯', word: 'سوت',    rowTheme: 'bg-purple-50 border-purple-300 hover:bg-purple-100' },
+
+            // ردیف ۵: صامت «تـ»
+            { id: 'ta',  text: 'تا',  c: 'تـ', v: 'ا',  emoji: '🛝', word: 'تاب',    rowTheme: 'bg-rose-50 border-rose-300 hover:bg-rose-100' },
+            { id: 'ta2', text: 'تـَ', c: 'تـ', v: 'ـَ', emoji: '🤒', word: 'تَب',    rowTheme: 'bg-rose-50 border-rose-300 hover:bg-rose-100' },
+            { id: 'tu',  text: 'تو',  c: 'تـ', v: 'و',  emoji: '⚽', word: 'توپ',    rowTheme: 'bg-rose-50 border-rose-300 hover:bg-rose-100' }
+        ];
+
+        const PRAISE_TEXTS = [
+            'آفرین قهرمان! عالی بود! 🌟',
+            'هزار آفرین پسر باهوش! 👏',
+            'باریکلا! خانم یحیائی بهت افتخار می‌کنه! 🎉',
+            'فوق‌العاده بود! ادامه بده 🚀',
+            'محشر بود! خیلی سریع و دقیق زدی ⭐'
+        ];
+
+        const RETRY_TEXTS = [
+            'عیبی نداره قهرمان! دوباره دقت کن 💪',
+            'نزدیک بود! به صامت و مصوت خوب نگاه کن 👀',
+            'یک بار دیگه تلاش کن پسر باهوش! 🌟'
+        ];
+
+        // متغیرهای وضعیت بازی
+        let currentStage = 1;
+        let isFullAdventure = true;
+        let score = 0;
+        let mistakesCount = 0;
+        let soundOn = true;
+        let isLocked = false;
+
+        let stageQuestions = [];
+        let questionIdx = 0;
+        let currentTarget = null;
+
+        // وضعیت مرحله اول
+        let s1Consonant = null;
+        let s1Vowel = null;
+
+        // ================= سیستم افکت‌های صوتی شاد (Web Audio API) =================
+        let audioCtx = null;
+
+        function playSound(type) {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AC();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(540, now);
+                    osc.frequency.exponentialRampToValueAtTime(740, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'labNote') {
+                    // ملودی کوتاه و دلنشین هنگام لمس کارت در آزمایشگاه
+                    [587.33, 880].forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                        gain.gain.setValueAtTime(0.16, now + i * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.07 + 0.2);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.07);
+                        osc.stop(now + i * 0.07 + 0.2);
+                    });
+                } else if (type === 'success') {
+                    // ملودی تشویقی ۴ نتی
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                        gain.gain.setValueAtTime(0.19, now + i * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.24);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.24);
+                    });
+                } else if (type === 'pop') {
+                    // افکت صوتی ترکیدن حباب
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(980, now + 0.11);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (type === 'error') {
+                    // صدای ملایم و دوستانه برای تلاش دوباره
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.linearRampToValueAtTime(200, now + 0.22);
+                    gain.gain.setValueAtTime(0.13, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'win') {
+                    // فنفار قهرمانی پایان بازی
+                    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                    const times = [0, 0.12, 0.24, 0.36, 0.52, 0.66];
+                    notes.forEach((f, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(f, now + times[i]);
+                        gain.gain.setValueAtTime(0.22, now + times[i]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[i] + 0.34);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[i]);
+                        osc.stop(now + times[i] + 0.34);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+            if (soundOn) playSound('click');
+        }
+
+        // ================= توابع کمکی =================
+        function toFaNum(num) {
+            const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return num.toString().replace(/\d/g, d => digits[d]);
+        }
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function updateScore(delta) {
+            score += delta;
+            document.getElementById('score-display').textContent = toFaNum(score);
+        }
+
+        function showFeedback(text, isSuccess) {
+            const box = document.getElementById('feedback-box');
+            box.textContent = text;
+            box.className = 'px-5 py-2 rounded-2xl font-black text-base sm:text-xl shadow-sm border-2 ';
+            if (isSuccess) {
+                box.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-400', 'animate-pop');
+            } else {
+                box.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-400', 'animate-shake');
+            }
+        }
+
+        function hideFeedback() {
+            document.getElementById('feedback-box').classList.add('hidden');
+        }
+
+        // ================= ۱. راه‌اندازی آزمایشگاه مرور ۱۵ ترکیب =================
+        function renderLabGrid() {
+            const grid = document.getElementById('lab-grid');
+            grid.innerHTML = '';
+
+            SYLLABLES_15.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `btn-3d rounded-2xl border-3 py-3 sm:py-4 px-2 flex flex-col items-center justify-center transition ${item.rowTheme}`;
+                btn.innerHTML = `
+                    <span class="fa-syllable text-3xl sm:text-5xl font-black text-slate-800">${item.text}</span>
+                `;
+                btn.onclick = () => inspectSyllable(item);
+                grid.appendChild(btn);
+            });
+        }
+
+        function inspectSyllable(item) {
+            playSound('labNote');
+            const inspector = document.getElementById('lab-inspector');
+            inspector.innerHTML = `
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 animate-pop">
+                    <span class="fa-syllable text-3xl sm:text-4xl font-black text-sky-600 bg-white px-3 py-1 rounded-xl border border-sky-200">${item.c}</span>
+                    <span class="text-2xl font-black text-slate-400">+</span>
+                    <span class="fa-syllable text-3xl sm:text-4xl font-black text-orange-500 bg-white px-3 py-1 rounded-xl border border-orange-200">${item.v}</span>
+                    <span class="text-2xl font-black text-slate-400">=</span>
+                    <span class="fa-syllable text-3xl sm:text-4xl font-black text-emerald-700 bg-emerald-100 px-4 py-1 rounded-xl border-2 border-emerald-400">${item.text}</span>
+                    <span class="bg-white px-3.5 py-1.5 rounded-xl border border-amber-300 text-base sm:text-xl font-black text-slate-800 flex items-center gap-1.5 shadow-sm">
+                        <span>${item.emoji}</span>
+                        <span>مثل: ${item.word}</span>
+                    </span>
+                </div>
+            `;
+        }
+
+        // ================= ۲. مدیریت جریان مراحل بازی =================
+        function returnToLab() {
+            playSound('click');
+            document.getElementById('screen-play').classList.add('hidden');
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('hud-stage-badge').classList.add('hidden');
+            document.getElementById('progress-wrapper').classList.add('hidden');
+            document.getElementById('screen-lab').classList.remove('hidden');
+        }
+
+        function startGame(stageNum, fullAdventure) {
+            playSound('click');
+            currentStage = stageNum;
+            isFullAdventure = fullAdventure;
+            score = 0;
+            mistakesCount = 0;
+            updateScore(0);
+
+            document.getElementById('screen-lab').classList.add('hidden');
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-play').classList.remove('hidden');
+            document.getElementById('hud-stage-badge').classList.remove('hidden');
+            document.getElementById('progress-wrapper').classList.remove('hidden');
+
+            setupStage(currentStage);
+        }
+
+        function setupStage(stage) {
+            currentStage = stage;
+            questionIdx = 0;
+            isLocked = false;
+            hideFeedback();
+
+            document.getElementById('hud-stage-num').textContent = toFaNum(stage);
+            ['view-stage-1', 'view-stage-2', 'view-stage-3'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            if (stage === 1) {
+                // مرحله ۱: انتخاب ۶ ترکیب متنوع از بین ۱۵ ترکیب (با تأکید بر ترکیب‌های جدید تا، تـَ، تو)
+                const tItems = SYLLABLES_15.filter(i => i.c === 'تـ');
+                const otherItems = shuffle(SYLLABLES_15.filter(i => i.c !== 'تـ')).slice(0, 3);
+                stageQuestions = shuffle([...tItems, ...otherItems]);
+
+                document.getElementById('stage-badge').textContent = '🏭 مرحله ۱ از ۳: کارخانه ترکیب‌سازی (دوستی حروف)';
+                document.getElementById('stage-instruction').textContent = 'صامت و مصوت درست را انتخاب کن تا ترکیبِ خواسته‌شده ساخته شود!';
+                document.getElementById('view-stage-1').classList.remove('hidden');
+                loadStage1Question();
+            } else if (stage === 2) {
+                // مرحله ۲: ۶ چالش شکار حباب‌های جادویی
+                stageQuestions = shuffle(SYLLABLES_15).slice(0, 6);
+
+                document.getElementById('stage-badge').textContent = '🫧 مرحله ۲ از ۳: شکار حباب‌های جادویی';
+                document.getElementById('stage-instruction').textContent = 'حباب ترکیب درست را بترکان تا ستاره‌باران شود!';
+                document.getElementById('view-stage-2').classList.remove('hidden');
+                loadStage2Question();
+            } else if (stage === 3) {
+                // مرحله ۳: تمام ۱۵ ترکیب در مأموریت فضای موشک
+                stageQuestions = shuffle(SYLLABLES_15);
+
+                document.getElementById('stage-badge').textContent = '🚀 مرحله ۳ از ۳: چالش موشک ۱۵ ترکیب (مأموریت فضا)';
+                document.getElementById('stage-instruction').textContent = 'ترکیب درست را بزن تا موشک به ماه برسد!';
+                document.getElementById('view-stage-3').classList.remove('hidden');
+                loadStage3Question();
+            }
+
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const pct = Math.round((questionIdx / stageQuestions.length) * 100);
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+        }
+
+        function advanceQuestion() {
+            questionIdx++;
+            updateProgressBar();
+
+            if (questionIdx < stageQuestions.length) {
+                setTimeout(() => {
+                    hideFeedback();
+                    isLocked = false;
+                    if (currentStage === 1) loadStage1Question();
+                    else if (currentStage === 2) loadStage2Question();
+                    else if (currentStage === 3) loadStage3Question();
+                }, 1150);
+            } else {
+                setTimeout(() => {
+                    if (isFullAdventure && currentStage < 3) {
+                        setupStage(currentStage + 1);
+                    } else {
+                        showVictoryReport();
+                    }
+                }, 1150);
+            }
+        }
+
+        // ================= منطق مرحله ۱: کارخانه ترکیب‌سازی =================
+        function loadStage1Question() {
+            currentTarget = stageQuestions[questionIdx];
+            s1Consonant = null;
+            s1Vowel = null;
+
+            document.getElementById('s1-target-card').textContent = currentTarget.text;
+            document.getElementById('s1-slot-c').textContent = '؟';
+            document.getElementById('s1-slot-v').textContent = '؟';
+            document.getElementById('s1-built-text').textContent = '...';
+        }
+
+        function chooseS1Consonant(c) {
+            if (isLocked) return;
+            playSound('click');
+            s1Consonant = c;
+            document.getElementById('s1-slot-c').textContent = c;
+            evaluateStage1();
+        }
+
+        function chooseS1Vowel(v) {
+            if (isLocked) return;
+            playSound('click');
+            s1Vowel = v;
+            document.getElementById('s1-slot-v').textContent = v;
+            evaluateStage1();
+        }
+
+        function clearS1Part(part) {
+            if (isLocked) return;
+            playSound('click');
+            if (part === 'c') {
+                s1Consonant = null;
+                document.getElementById('s1-slot-c').textContent = '؟';
+            } else {
+                s1Vowel = null;
+                document.getElementById('s1-slot-v').textContent = '؟';
+            }
+            document.getElementById('s1-built-text').textContent = '...';
+        }
+
+        function evaluateStage1() {
+            if (!s1Consonant || !s1Vowel) return;
+
+            const found = SYLLABLES_15.find(item => item.c === s1Consonant && item.v === s1Vowel);
+            const builtStr = found ? found.text : (s1Consonant + s1Vowel);
+            document.getElementById('s1-built-text').textContent = builtStr;
+
+            if (s1Consonant === currentTarget.c && s1Vowel === currentTarget.v) {
+                isLocked = true;
+                playSound('success');
+                updateScore(10);
+                const msg = PRAISE_TEXTS[Math.floor(Math.random() * PRAISE_TEXTS.length)];
+                showFeedback(`${msg} (${currentTarget.c} + ${currentTarget.v} = ${currentTarget.text})`, true);
+                advanceQuestion();
+            } else {
+                mistakesCount++;
+                playSound('error');
+                const retry = RETRY_TEXTS[Math.floor(Math.random() * RETRY_TEXTS.length)];
+                showFeedback(`تو «${builtStr}» ساختی، اما ما «${currentTarget.text}» را می‌خواهیم! ${retry}`, false);
+                setTimeout(() => {
+                    if (!isLocked) {
+                        s1Consonant = null;
+                        s1Vowel = null;
+                        document.getElementById('s1-slot-c').textContent = '؟';
+                        document.getElementById('s1-slot-v').textContent = '؟';
+                        document.getElementById('s1-built-text').textContent = '...';
+                    }
+                }, 1200);
+            }
+        }
+
+        // ================= منطق مرحله ۲: شکار حباب‌های جادویی =================
+        function loadStage2Question() {
+            currentTarget = stageQuestions[questionIdx];
+
+            document.getElementById('s2-formula-display').innerHTML = `
+                <span class="text-sky-600">${currentTarget.c}</span>
+                <span class="text-slate-400">+</span>
+                <span class="text-orange-500">${currentTarget.v}</span>
+                <span class="text-slate-400">=</span>
+                <span class="text-emerald-600">؟</span>
+            `;
+
+            // انتخاب ۳ حباب انحرافی (شامل ترکیب‌های هم‌صامت برای دقت بیشتر دانش‌آموز)
+            const sameConsonant = SYLLABLES_15.filter(i => i.c === currentTarget.c && i.id !== currentTarget.id);
+            const others = shuffle(SYLLABLES_15.filter(i => i.c !== currentTarget.c));
+            const distractors = shuffle([...sameConsonant, ...others]).slice(0, 3);
+            const options = shuffle([currentTarget, ...distractors]);
+
+            const container = document.getElementById('s2-bubbles-container');
+            container.innerHTML = '';
+
+            options.forEach(opt => {
+                const bubble = document.createElement('button');
+                bubble.className = 'magic-bubble rounded-full aspect-square w-32 h-32 sm:w-40 sm:h-40 mx-auto flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95';
+                bubble.innerHTML = `
+                    <span class="fa-syllable text-4xl sm:text-6xl font-black text-slate-800">${opt.text}</span>
+                `;
+                bubble.onclick = () => popBubble(opt, bubble);
+                container.appendChild(bubble);
+            });
+        }
+
+        function popBubble(selectedOpt, bubbleEl) {
+            if (isLocked) return;
+
+            if (selectedOpt.id === currentTarget.id) {
+                isLocked = true;
+                playSound('pop');
+                setTimeout(() => playSound('success'), 110);
+                updateScore(10);
+
+                bubbleEl.style.background = 'radial-gradient(circle, #fef08a 0%, #34d399 100%)';
+                bubbleEl.style.borderColor = '#059669';
+                bubbleEl.classList.add('animate-bubble-pop');
+                bubbleEl.innerHTML = `<span class="text-4xl sm:text-5xl">✨${selectedOpt.text}✨</span>`;
+
+                spawnMiniStars(bubbleEl);
+                const msg = PRAISE_TEXTS[Math.floor(Math.random() * PRAISE_TEXTS.length)];
+                showFeedback(msg, true);
+                advanceQuestion();
+            } else {
+                mistakesCount++;
+                playSound('error');
+                bubbleEl.classList.add('animate-shake');
+                setTimeout(() => bubbleEl.classList.remove('animate-shake'), 450);
+                const retry = RETRY_TEXTS[Math.floor(Math.random() * RETRY_TEXTS.length)];
+                showFeedback(`این حباب «${selectedOpt.text}» است! ${retry}`, false);
+            }
+        }
+
+        function spawnMiniStars(targetEl) {
+            const rect = targetEl.getBoundingClientRect();
+            const emojis = ['⭐', '✨', '🌟'];
+            for (let i = 0; i < 8; i++) {
+                const star = document.createElement('div');
+                star.textContent = emojis[i % emojis.length];
+                star.style.position = 'fixed';
+                star.style.left = (rect.left + rect.width / 2 + (Math.random() * 80 - 40)) + 'px';
+                star.style.top = (rect.top + rect.height / 2 + (Math.random() * 60 - 30)) + 'px';
+                star.style.fontSize = '24px';
+                star.style.pointerEvents = 'none';
+                star.style.zIndex = '50';
+                star.style.transition = 'all 0.7s ease-out';
+                document.body.appendChild(star);
+
+                requestAnimationFrame(() => {
+                    star.style.transform = `translate(${Math.random() * 120 - 60}px, ${-60 - Math.random() * 60}px) scale(1.4)`;
+                    star.style.opacity = '0';
+                });
+                setTimeout(() => star.remove(), 750);
+            }
+        }
+
+        // ================= منطق مرحله ۳: مأموریت فضای ۱۵ ترکیب =================
+        function updateRocketUI(doneCount, totalCount) {
+            const pct = Math.max(6, Math.round((doneCount / totalCount) * 92));
+            document.getElementById('rocket-progress-bar').style.width = `${pct}%`;
+            document.getElementById('rocket-counter-text').textContent =
+                `سوال ${toFaNum(Math.min(doneCount + 1, totalCount))} از ${toFaNum(totalCount)} — ${toFaNum(doneCount)} ترکیب تکمیل شد!`;
+        }
+
+        function loadStage3Question() {
+            currentTarget = stageQuestions[questionIdx];
+            updateRocketUI(questionIdx, stageQuestions.length);
+
+            const promptCard = document.getElementById('s3-prompt-card');
+            // تنوع بین سوال فرمولی و سوال کلمه تصویری/ایموجی (به‌ویژه برای ترکیب‌های پرکاربرد)
+            const isPictureQuestion = questionIdx % 2 === 1;
+
+            if (isPictureQuestion) {
+                promptCard.innerHTML = `
+                    <span class="text-4xl sm:text-5xl">${currentTarget.emoji}</span>
+                    <div class="text-right">
+                        <span class="block text-xs sm:text-sm font-bold text-indigo-600">ترکیب اولِ کلمه زیر کدام است؟</span>
+                        <span class="fa-syllable text-3xl sm:text-4xl font-black text-slate-800">${currentTarget.word}</span>
+                    </div>
+                `;
+            } else {
+                promptCard.innerHTML = `
+                    <span class="text-base sm:text-lg font-bold text-indigo-800">ترکیبِ:</span>
+                    <div class="text-3xl sm:text-5xl font-black flex items-center gap-2">
+                        <span class="text-sky-600">${currentTarget.c}</span>
+                        <span class="text-slate-400">+</span>
+                        <span class="text-orange-500">${currentTarget.v}</span>
+                    </div>
+                `;
+            }
+
+            // انتخاب ۴ گزینه (شامل هم‌صامت‌ها برای تشخیص دقیق ا / ـَ / و)
+            const sameC = SYLLABLES_15.filter(i => i.c === currentTarget.c && i.id !== currentTarget.id);
+            const otherC = shuffle(SYLLABLES_15.filter(i => i.c !== currentTarget.c));
+            const distractors = shuffle([...sameC, ...otherC]).slice(0, 3);
+            const options = shuffle([currentTarget, ...distractors]);
+
+            const grid = document.getElementById('s3-options-grid');
+            grid.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-white hover:bg-indigo-50 border-4 border-indigo-300 rounded-3xl py-5 sm:py-6 flex items-center justify-center transition';
+                btn.innerHTML = `
+                    <span class="fa-syllable text-4xl sm:text-5xl font-black text-slate-800">${opt.text}</span>
+                `;
+                btn.onclick = () => checkStage3Answer(opt, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function checkStage3Answer(selectedOpt, btnEl) {
+            if (isLocked) return;
+
+            if (selectedOpt.id === currentTarget.id) {
+                isLocked = true;
+                playSound('success');
+                updateScore(10);
+
+                btnEl.classList.remove('bg-white', 'border-indigo-300');
+                btnEl.classList.add('bg-emerald-500', 'border-emerald-700', 'animate-pop');
+                btnEl.querySelector('span').classList.replace('text-slate-800', 'text-white');
+
+                updateRocketUI(questionIdx + 1, stageQuestions.length);
+                const msg = PRAISE_TEXTS[Math.floor(Math.random() * PRAISE_TEXTS.length)];
+                showFeedback(msg, true);
+                advanceQuestion();
+            } else {
+                mistakesCount++;
+                playSound('error');
+                btnEl.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+                setTimeout(() => {
+                    btnEl.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400');
+                }, 450);
+                const retry = RETRY_TEXTS[Math.floor(Math.random() * RETRY_TEXTS.length)];
+                showFeedback(retry, false);
+            }
+        }
+
+        // ================= ۳. صفحه کارنامه قهرمان ترکیب‌ها =================
+        function showVictoryReport() {
+            playSound('win');
+            document.getElementById('screen-play').classList.add('hidden');
+            document.getElementById('progress-wrapper').classList.add('hidden');
+            document.getElementById('screen-victory').classList.remove('hidden');
+
+            const rawName = document.getElementById('student-name-input').value.trim();
+            const studentName = rawName ? `${rawName} عزیز` : 'قهرمان کلاس اول';
+            document.getElementById('report-student-name').textContent = studentName;
+
+            // محاسبه ستاره‌ها از ۳ ستاره طلایی بر اساس دقت پاسخ‌دهی
+            let earnedStars = '⭐⭐⭐';
+            if (mistakesCount > 8) earnedStars = '⭐☆☆';
+            else if (mistakesCount > 3) earnedStars = '⭐⭐☆';
+            document.getElementById('report-stars-display').textContent = earnedStars;
+
+            document.getElementById('report-total-score').textContent = `${toFaNum(score)} امتیاز`;
+
+            const list = document.getElementById('report-syllables-list');
+            list.innerHTML = '';
+            SYLLABLES_15.forEach(item => {
+                const badge = document.createElement('span');
+                badge.className = 'fa-syllable bg-sky-100 text-sky-900 border border-sky-300 font-black text-xl sm:text-2xl px-3.5 py-1 rounded-xl';
+                badge.textContent = item.text;
+                list.appendChild(badge);
+            });
+
+            launchCelebrationConfetti();
+        }
+
+        function launchCelebrationConfetti() {
+            const colors = ['#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6'];
+            for (let i = 0; i < 65; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti rounded-sm';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                el.style.animationDelay = (Math.random() * 0.7) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4500);
+            }
+        }
+
+        // اجرای اولیه آزمایشگاه هنگام بارگذاری صفحه
+        window.onload = function() {
+            renderLabGrid();
+        };
+    </script>
+</body>
+</html>
